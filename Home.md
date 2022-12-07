@@ -14,9 +14,10 @@ The AXI (Advanced eXtensible Interface) to APB (Advanced Peripheral Bus) Bridge 
 **When do we say that a transfer is finished?**    
 * When `pelsx` is HIGH and `penable` is LOW then it is said to be in SETUP STATE.Here all the input signals are sampled.   
 * When `pelsx` is HIGH and `penable` is HIGH then it is said to be in ACCESS STATE,where the transfer of data starts from master to slave(write) or from slave to master (read).  
-* Depending on `pready` signal we can say that our transfer has finished.In ACCESS STATE the transfer is started and finished by the end of that clock cycle where `pready ` is HIGH.   
-    Transfer starts when.`pselx = 1`,and `penable`= 1.
-    Transfer ends when.`pselx = 1`, `penable`= 1, `pready` = 1.  
+* Depending on `pready` signal we can say that our transfer has finished.In ACCESS STATE ,the transfer is started and finished by the end of that clock cycle where `pready ` is HIGH.   
+* Transfer starts when.`pselx = 1`,and `penable`= 1.  
+* Transfer ends when.`pselx = 1`, `penable`= 1, `pready` = 1.    
+
 **Why don't we have multiple slave selects to be high at a time?**
 
 
