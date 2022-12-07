@@ -1,7 +1,7 @@
-refer this for clear understanding of APB  https://www.ijert.org/apb-bridge-based-on-amba-4.0    
+  
 **Why is APB bridge to AHB?**  
 It is required to bridge the communication gap between low bandwidth peripherals on APB with the high bandwidth ARM Processors and/or other high-speed devices on AHB. This ensures that there is no data loss between AHB to APB or APB to AHB data transfers.  
-The APB interface is not pipelined and is a simple, synchronous protocol. Every transfer takes at least two cycles to complete.    
+ 
 The AXI (Advanced eXtensible Interface) to APB (Advanced Peripheral Bus) Bridge translates AXI4-Lite transactions into APB transactions. It functions as a slave on the AXI4-Lite interface and as a master on the APB interface. The AXI to APB Bridge main use model is to connect the APB slaves with AXI masters.
 
 # More about APB   
