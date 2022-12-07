@@ -5,7 +5,9 @@ It is required to bridge the communication gap between low bandwidth peripherals
 The AXI (Advanced eXtensible Interface) to APB (Advanced Peripheral Bus) Bridge translates AXI4-Lite transactions into APB transactions. It functions as a slave on the AXI4-Lite interface and as a master on the APB interface. The AXI to APB Bridge main use model is to connect the APB slaves with AXI masters.
 
 # More about APB   
-**Why it is recommended to limit number of slaves to 16?**  
+**Why is it recommended to limit number of slaves to 16?**     
+ Actually there is no limit for number of slaves,the only limit in APB protocol is that each device must occupy a whole multiple of 1kB  
+  
 **How `pprot` and `pstrb` are useful?**  
 **In what cases `pslverr` goes high?**  
 * pslverr is set only at the last cycle of data transfer    
