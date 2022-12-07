@@ -1,8 +1,4 @@
-
-  
-###  Why is it recommended to limit number of slaves to 16?     
- Actually there is no limit for number of slaves,the only limit in APB protocol is that each device must occupy a whole multiple of 1kB.But the main issue comes when the design is implemented as each slave has it's own electrical signal to be generated we represent that using one hot encoding. 
-  
+ 
 ### How `pprot` and `pstrb` are useful?    
   
 **Significance of PPROT**
@@ -67,9 +63,14 @@ So now let us consider a master and slave. We will select slave using **PSEL** a
 * When `pelsx` is HIGH and `penable` is HIGH then it is said to be in ACCESS STATE,where the transfer of data starts from master to slave(write) or from slave to master (read).  
 * Depending on `pready` signal we can say that our transfer has finished.In ACCESS STATE ,the transfer is started and finished by the end of that clock cycle where `pready ` is HIGH.   
 * Transfer starts when.`pselx = 1`,and `penable`= 1.  
-* Transfer ends when.`pselx = 1`, `penable`= 1, `pready` = 1.    
+* Transfer ends when.`pselx = 1`, `penable`= 1, `pready` = 1.   
+     
+###  Why is it recommended to limit number of slaves to 16?     
+ Actually there is no limit for number of slaves,the only limit in APB protocol is that each device must occupy a whole multiple of 1kB.But the main issue comes when the design is implemented as each slave has it's own electrical signal to be generated we represent that using one hot encoding.As each bit represents a slave it would be easy and saves power while generating `pselx` and interference may occur within the magnetic and electrical fields produced by the wires being adjacent.
 
-### Why don't we have multiple slave selects to be high at a time?
+### Why don't we have multiple slave selects to be high at a time?  
+APB protocol is designed in such a way that one master can communicate with only one slave at a time. For an instance we can assume two slaves in which one is selected for write operation and the other to read data from it. If both the slaves are ready(PREADY=1) at the same time it still comes down to a point that only one of the operations to be done as the master has only PWDATA signal which is of 32 bit.As arbitration is not allowed in APB protocol we cannot have multiple slaves selected at a time.
+
 
 
 
