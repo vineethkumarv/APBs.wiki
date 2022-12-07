@@ -38,9 +38,11 @@ So now let us consider a master and slave. We will select slave using **PSEL** a
  * **When we are trying to write into a location which is only readable(Read only).**  
  If an address is of instruction type, set by **`pprot`** signal,it can only be read but if you try to write to such address then **`pslverr`** goes high
 
- * **The location is protectable and everybody doesn't have permissions to write into the particular location.**  
+ * **The location is protectable and everybody doesn't have permissions to write into the particular location.**   
+   The slave memory that has a privileged addresses need pprot[0] to be HIGH instead if we have a normal access then error arises. 
 
 * **The slave which is trying to read from an address doesn't belong to that slave.**  
+  If the `paddr`  is out of range of a slave memory partition whose pselx has been selected then error arises.
 
 * It is recommended, but not mandatory, that you drive PSLVERR low when it is not being sampled. That is, when any of **PSEL**, **PENABLE**, or **PREADY** are **LOW**.
 
